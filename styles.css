@@ -1,0 +1,128 @@
+:root {
+  /* Brand colours and shared page tones */
+  --ink: #18312c;
+  --muted: #52655f;
+  --paper: #fffefb;
+  --canvas: #eef3ef;
+  --line: #d3ded7;
+  --teal: #16697a;
+  --teal-dark: #105262;
+  --pass: #17683d;
+  --pass-bg: #e4f3e9;
+  --attention: #8a5a08;
+  --attention-bg: #fff2d5;
+  --missing: #a03932;
+  --missing-bg: #fbe8e6;
+}
+
+/* Base page layout */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.page-shell { padding: 48px 20px 72px; }
+
+.checker {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 52px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 14px 35px rgb(22 48 42 / 8%);
+}
+
+/* Introduction and simple guidance */
+.intro { max-width: 650px; margin-bottom: 22px; }
+.eyebrow { margin: 0 0 6px; color: var(--teal); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.09em; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; line-height: 1.15; }
+h1 { margin: 0 0 13px; font-size: clamp(2rem, 5vw, 3.1rem); letter-spacing: -0.03em; }
+h2 { margin: 0; font-size: 1.55rem; }
+.intro > p:last-child { margin: 0; color: var(--muted); font-size: 1.08rem; }
+.how-to { margin: 0 0 30px; padding: 16px 19px; border-radius: 8px; background: #edf6f8; border-left: 4px solid var(--teal); }
+.how-to h2 { font-family: Arial, Helvetica, sans-serif; font-size: 1rem; }
+.how-to ol { margin: 8px 0 0; padding-left: 21px; color: #314b52; }
+.how-to li { margin: 3px 0; }
+
+/* Minutes entry and main actions */
+label { display: block; margin-bottom: 8px; font-weight: 700; }
+textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  padding: 15px;
+  border: 1px solid #a9beb4;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.5;
+}
+textarea:focus { outline: 3px solid #9cd7c9; outline-offset: 2px; border-color: var(--teal); }
+.privacy-note { margin: 7px 0 21px; color: var(--muted); font-size: 0.88rem; }
+
+button {
+  appearance: none;
+  border: 0;
+  border-radius: 7px;
+  padding: 13px 21px;
+  background: var(--teal);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+button:hover { background: var(--teal-dark); }
+button:focus-visible { outline: 3px solid #f0b849; outline-offset: 3px; }
+
+/* Results, score and individual checks */
+.results { margin-top: 40px; padding-top: 31px; border-top: 1px solid var(--line); }
+.results-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.score-card { text-align: right; }
+.score { display: block; color: var(--teal); font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+.summary { margin: 4px 0 0; color: var(--muted); text-align: right; font-size: 0.9rem; }
+.verdict { margin: 0 0 18px; padding: 11px 14px; border-radius: 7px; background: #edf7f3; color: #254940; font-weight: 700; }
+.check-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.check-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 18px; padding: 16px; border: 1px solid var(--line); border-radius: 8px; }
+.check-item h3 { margin: 0; font-size: 1rem; }
+.check-item p { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 0.94rem; }
+.status { align-self: start; border-radius: 999px; padding: 3px 9px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+.pass .status { background: var(--pass-bg); color: var(--pass); }
+.attention .status { background: var(--attention-bg); color: var(--attention); }
+.missing .status { background: var(--missing-bg); color: var(--missing); }
+
+/* Follow-up guidance and approval checklist */
+.better-prompt { margin-top: 24px; padding: 20px; border-left: 4px solid var(--teal); background: #edf6f8; border-radius: 0 8px 8px 0; }
+.better-prompt h2 { font-size: 1.25rem; }
+.better-prompt p { margin: 7px 0 0; color: #314b44; }
+.wording-example { margin-top: 11px !important; padding: 10px 12px; border-radius: 5px; background: #fff; color: #314b44 !important; font-size: 0.9rem !important; }
+.wording-example strong { color: var(--ink); }
+
+.approval-checklist { margin-top: 24px; padding: 22px 0 0; border-top: 1px solid var(--line); }
+.checklist-heading { display: flex; align-items: start; justify-content: space-between; gap: 18px; }
+.checklist-heading h2 { font-size: 1.25rem; }
+.checklist-heading p { margin: 5px 0 0; color: var(--muted); }
+.secondary-button { flex: 0 0 auto; padding: 9px 13px; border: 1px solid var(--teal); background: transparent; color: var(--teal); }
+.secondary-button:hover { background: #e2f1f4; }
+.approval-checklist ul { margin: 17px 0 0; padding-left: 23px; }
+.approval-checklist li { margin: 8px 0; padding-left: 3px; }
+.copy-message { min-height: 1.4em; margin: 10px 0 0; color: var(--pass); font-size: 0.9rem; font-weight: 700; }
+
+/* Compact layout for smaller screens */
+@media (max-width: 560px) {
+  .page-shell { padding: 18px 12px 40px; }
+  .checker { padding: 26px 20px; }
+  .results-heading { display: block; }
+  .score-card { margin-top: 10px; text-align: left; }
+  .summary { text-align: left; }
+  .checklist-heading { display: block; }
+  .secondary-button { margin-top: 13px; }
+}
